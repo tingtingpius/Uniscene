@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "seed": 0,
+  "train": ["scene0000_00", "scene0002_00", "scene0005_00"],
+  "val": ["scene0033_00"],
+  "test": ["scene0001_00"]
+}

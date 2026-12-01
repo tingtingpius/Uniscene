@@ -1,0 +1,11 @@
+{
+  "train": [
+    "scene0000_00", "scene0001_00", "scene0002_00", "scene0003_00",
+    "scene0004_00", "scene0005_00", "scene0006_00", "scene0007_00",
+    "scene0008_00", "scene0009_00", "scene0010_00", "scene0011_00",
+    "scene0012_00", "scene0013_00", "scene0014_00", "scene0015_00",
+    "scene0016_00", "scene0017_00", "scene0018_00", "scene0019_00"
+  ],
+  "val": ["scene0030_00", "scene0033_00"],
+  "test": ["scene0020_00", "scene0025_00"]
+}

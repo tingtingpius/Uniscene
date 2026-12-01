@@ -1,0 +1,46 @@
+dust3r_config:
+  freeze: "encoder"
+  pretrained_model_name_or_path: "checkpoints/pretrained_models/DUSt3R_ViTLarge_BaseDecoder_512_dpt.pth"
+
+point_transformer_config:
+  cross_dust: true
+  cross_lseg: true
+  cross_multi_scale: true
+  enc_depths: [1, 1, 1, 3, 1]
+  enc_channels: [32, 64, 128, 256, 512]
+  enc_num_head: [2, 4, 8, 16, 32]
+  enc_patch_size: [1024, 1024, 1024, 1024, 1024]
+  dec_depths: [1, 1, 1, 1]
+  dec_channels: [64, 64, 128, 256]
+  dec_num_head: [4, 4, 8, 16]
+  dec_patch_size: [1024, 1024, 1024, 1024]
+
+gaussian_head_config: 
+  rgb_residual: true
+  feat_residual: false
+  d_gs_feats: 64
+
+lseg_config:
+  pretrained_model_name_or_path: "checkpoints/pretrained_models/demo_e200.ckpt"
+  half_res: true
+
+freeze_dust3r: false
+freeze_lseg: true
+
+wan_config:
+  model_size: "1.3B"
+  ckpt_dir_1_3b: "checkpoints/wan/Wan2.1-T2V-1.3B"
+  ckpt_dir_14b: "checkpoints/wan/Wan2.1-T2V-14B"
+  vae_ckpt: "checkpoints/wan/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth"
+  t5_ckpt: "checkpoints/wan/Wan2.1-T2V-1.3B/models_t5_umt5-xxl-enc-bf16.pth"
+  t5_tokenizer: "checkpoints/wan/Wan2.1-T2V-1.3B/google/umt5-xxl"
+  latent_c: 64
+  latent_grid_g: 16
+  wan_latent_grid: 32
+  num_views: 4
+  text_len: 512
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  use_flash_attn: true
+  dtype: "bfloat16"

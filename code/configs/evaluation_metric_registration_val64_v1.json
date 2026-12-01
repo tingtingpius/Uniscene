@@ -1,0 +1,728 @@
+{
+  "protocol": {
+    "version": "scannet20-unified-v1",
+    "resolution": [
+      256,
+      256
+    ],
+    "observed_views": [
+      0,
+      1
+    ],
+    "target_views": [
+      2
+    ],
+    "source_frames": "center-gap, center+gap",
+    "target_frame": "center",
+    "frame_gap": 20,
+    "frame_stride": 10,
+    "dataset_epoch": 0,
+    "dataset_seed": 0,
+    "class_names": [
+      "wall",
+      "floor",
+      "cabinet",
+      "bed",
+      "chair",
+      "sofa",
+      "table",
+      "door",
+      "window",
+      "bookshelf",
+      "picture",
+      "counter",
+      "desk",
+      "curtain",
+      "refrigerator",
+      "shower curtain",
+      "toilet",
+      "sink",
+      "bathtub",
+      "otherfurniture"
+    ],
+    "ignore_gt_label": 0,
+    "predicted_void": "counts as an error on valid GT",
+    "semantic_aggregation": "global confusion matrix; mean over nonempty unions",
+    "depth_thresholds": [
+      1.03,
+      1.25
+    ],
+    "depth_units": "meters",
+    "depth_alignment": [
+      "none",
+      "per_view_paired_valid_median_ratio"
+    ],
+    "depth_gt_mask": "dataset valid AND finite GT AND GT>0; no depth cap",
+    "invalid_depth": "nonfinite or <=0; score as zero, fail both deltas",
+    "depth_aggregation": "pooled valid-GT pixels",
+    "rgb_range": [
+      0,
+      1
+    ],
+    "psnr_mse_floor": 1e-09,
+    "ssim": "11x11 gaussian sigma=1.5, valid convolution, C1=.01^2 C2=.03^2",
+    "lpips_backbones": [
+      "vgg",
+      "alex"
+    ],
+    "lpips_input_range": [
+      -1,
+      1
+    ],
+    "rgb_aggregation": "mean over target views",
+    "inference_steps": 20,
+    "generation_seed": 123,
+    "warp_depth_source": "predicted_observed",
+    "target_rgb_depth_labels": "scoring only, never conditions or token layouts",
+    "uni3r_registration": "first observed predicted camera + observed camera baseline scale; degenerate baseline uses native scale=1; no target fitting"
+  },
+  "protocol_sha256": "43877c78241dfb1ef602888c5697db8f1b36b43dc575d0e8439a142564b193e3",
+  "split": "val",
+  "split_sha256": "08f2d0d48546c67bcafc99b13b13840ecccd22d4e67f3d979c0330b7dfb1f5c1",
+  "label_table_sha256": "68674782476d967c35e8d0776933b70e10d21f1ea8019eba20221d38275139c0",
+  "selection": "fixed_middle_sample_per_physical_scene",
+  "physical_scenes": [
+    "scene0033",
+    "scene0039",
+    "scene0041",
+    "scene0063",
+    "scene0064",
+    "scene0070",
+    "scene0075",
+    "scene0091",
+    "scene0097",
+    "scene0101",
+    "scene0103",
+    "scene0118",
+    "scene0119",
+    "scene0133",
+    "scene0142",
+    "scene0153",
+    "scene0174",
+    "scene0188",
+    "scene0193",
+    "scene0209",
+    "scene0223",
+    "scene0241",
+    "scene0244",
+    "scene0247",
+    "scene0249",
+    "scene0265",
+    "scene0266",
+    "scene0282",
+    "scene0298",
+    "scene0308",
+    "scene0310",
+    "scene0317",
+    "scene0338",
+    "scene0362",
+    "scene0365",
+    "scene0366",
+    "scene0408",
+    "scene0429",
+    "scene0444",
+    "scene0453",
+    "scene0461",
+    "scene0487",
+    "scene0498",
+    "scene0501",
+    "scene0505",
+    "scene0534",
+    "scene0545",
+    "scene0553",
+    "scene0556",
+    "scene0560",
+    "scene0561",
+    "scene0564",
+    "scene0593",
+    "scene0607",
+    "scene0617",
+    "scene0625",
+    "scene0634",
+    "scene0636",
+    "scene0637",
+    "scene0655",
+    "scene0666",
+    "scene0667",
+    "scene0678",
+    "scene0698"
+  ],
+  "samples": [
+    {
+      "index": 69,
+      "scan": "scene0033_00",
+      "frames": [
+        699,
+        739,
+        719
+      ]
+    },
+    {
+      "index": 199,
+      "scan": "scene0039_00",
+      "frames": [
+        1129,
+        1169,
+        1149
+      ]
+    },
+    {
+      "index": 523,
+      "scan": "scene0041_00",
+      "frames": [
+        2776,
+        2816,
+        2796
+      ]
+    },
+    {
+      "index": 813,
+      "scan": "scene0063_00",
+      "frames": [
+        263,
+        303,
+        283
+      ]
+    },
+    {
+      "index": 937,
+      "scan": "scene0064_00",
+      "frames": [
+        977,
+        1017,
+        997
+      ]
+    },
+    {
+      "index": 1098,
+      "scan": "scene0070_00",
+      "frames": [
+        648,
+        688,
+        668
+      ]
+    },
+    {
+      "index": 1196,
+      "scan": "scene0075_00",
+      "frames": [
+        336,
+        376,
+        356
+      ]
+    },
+    {
+      "index": 1304,
+      "scan": "scene0091_00",
+      "frames": [
+        754,
+        794,
+        774
+      ]
+    },
+    {
+      "index": 1416,
+      "scan": "scene0097_00",
+      "frames": [
+        366,
+        406,
+        386
+      ]
+    },
+    {
+      "index": 1878,
+      "scan": "scene0101_02",
+      "frames": [
+        1088,
+        1128,
+        1108
+      ]
+    },
+    {
+      "index": 2394,
+      "scan": "scene0103_01",
+      "frames": [
+        94,
+        134,
+        114
+      ]
+    },
+    {
+      "index": 3206,
+      "scan": "scene0118_01",
+      "frames": [
+        206,
+        246,
+        226
+      ]
+    },
+    {
+      "index": 3330,
+      "scan": "scene0119_00",
+      "frames": [
+        450,
+        490,
+        470
+      ]
+    },
+    {
+      "index": 3418,
+      "scan": "scene0133_00",
+      "frames": [
+        441,
+        481,
+        461
+      ]
+    },
+    {
+      "index": 3735,
+      "scan": "scene0142_01",
+      "frames": [
+        345,
+        385,
+        365
+      ]
+    },
+    {
+      "index": 4069,
+      "scan": "scene0153_01",
+      "frames": [
+        89,
+        129,
+        109
+      ]
+    },
+    {
+      "index": 4358,
+      "scan": "scene0174_00",
+      "frames": [
+        2288,
+        2328,
+        2308
+      ]
+    },
+    {
+      "index": 4710,
+      "scan": "scene0188_00",
+      "frames": [
+        1240,
+        1280,
+        1260
+      ]
+    },
+    {
+      "index": 4884,
+      "scan": "scene0193_00",
+      "frames": [
+        594,
+        634,
+        614
+      ]
+    },
+    {
+      "index": 5228,
+      "scan": "scene0209_01",
+      "frames": [
+        948,
+        988,
+        968
+      ]
+    },
+    {
+      "index": 5689,
+      "scan": "scene0223_01",
+      "frames": [
+        679,
+        719,
+        699
+      ]
+    },
+    {
+      "index": 6166,
+      "scan": "scene0241_01",
+      "frames": [
+        546,
+        586,
+        566
+      ]
+    },
+    {
+      "index": 6476,
+      "scan": "scene0244_01",
+      "frames": [
+        36,
+        76,
+        56
+      ]
+    },
+    {
+      "index": 6947,
+      "scan": "scene0247_00",
+      "frames": [
+        4110,
+        4150,
+        4130
+      ]
+    },
+    {
+      "index": 7485,
+      "scan": "scene0249_00",
+      "frames": [
+        1316,
+        1356,
+        1336
+      ]
+    },
+    {
+      "index": 7820,
+      "scan": "scene0265_01",
+      "frames": [
+        670,
+        710,
+        690
+      ]
+    },
+    {
+      "index": 8209,
+      "scan": "scene0266_00",
+      "frames": [
+        1859,
+        1899,
+        1879
+      ]
+    },
+    {
+      "index": 8607,
+      "scan": "scene0282_01",
+      "frames": [
+        517,
+        557,
+        537
+      ]
+    },
+    {
+      "index": 8854,
+      "scan": "scene0298_00",
+      "frames": [
+        334,
+        374,
+        354
+      ]
+    },
+    {
+      "index": 8959,
+      "scan": "scene0308_00",
+      "frames": [
+        719,
+        759,
+        739
+      ]
+    },
+    {
+      "index": 9178,
+      "scan": "scene0310_01",
+      "frames": [
+        648,
+        688,
+        668
+      ]
+    },
+    {
+      "index": 9427,
+      "scan": "scene0317_01",
+      "frames": [
+        247,
+        287,
+        267
+      ]
+    },
+    {
+      "index": 10046,
+      "scan": "scene0338_01",
+      "frames": [
+        196,
+        236,
+        216
+      ]
+    },
+    {
+      "index": 10450,
+      "scan": "scene0362_02",
+      "frames": [
+        10,
+        50,
+        30
+      ]
+    },
+    {
+      "index": 10983,
+      "scan": "scene0365_01",
+      "frames": [
+        753,
+        793,
+        773
+      ]
+    },
+    {
+      "index": 11253,
+      "scan": "scene0366_00",
+      "frames": [
+        463,
+        503,
+        483
+      ]
+    },
+    {
+      "index": 11452,
+      "scan": "scene0408_00",
+      "frames": [
+        1556,
+        1596,
+        1576
+      ]
+    },
+    {
+      "index": 11654,
+      "scan": "scene0429_00",
+      "frames": [
+        494,
+        534,
+        514
+      ]
+    },
+    {
+      "index": 11731,
+      "scan": "scene0444_00",
+      "frames": [
+        271,
+        311,
+        291
+      ]
+    },
+    {
+      "index": 11907,
+      "scan": "scene0453_01",
+      "frames": [
+        807,
+        847,
+        827
+      ]
+    },
+    {
+      "index": 12081,
+      "scan": "scene0461_00",
+      "frames": [
+        241,
+        281,
+        261
+      ]
+    },
+    {
+      "index": 12409,
+      "scan": "scene0487_01",
+      "frames": [
+        99,
+        139,
+        119
+      ]
+    },
+    {
+      "index": 12988,
+      "scan": "scene0498_01",
+      "frames": [
+        388,
+        428,
+        408
+      ]
+    },
+    {
+      "index": 13421,
+      "scan": "scene0501_01",
+      "frames": [
+        1311,
+        1351,
+        1331
+      ]
+    },
+    {
+      "index": 14583,
+      "scan": "scene0505_02",
+      "frames": [
+        423,
+        463,
+        443
+      ]
+    },
+    {
+      "index": 15608,
+      "scan": "scene0534_01",
+      "frames": [
+        98,
+        138,
+        118
+      ]
+    },
+    {
+      "index": 15905,
+      "scan": "scene0545_01",
+      "frames": [
+        376,
+        416,
+        396
+      ]
+    },
+    {
+      "index": 16233,
+      "scan": "scene0553_01",
+      "frames": [
+        686,
+        726,
+        706
+      ]
+    },
+    {
+      "index": 16636,
+      "scan": "scene0556_00",
+      "frames": [
+        1899,
+        1939,
+        1919
+      ]
+    },
+    {
+      "index": 16884,
+      "scan": "scene0560_00",
+      "frames": [
+        594,
+        634,
+        614
+      ]
+    },
+    {
+      "index": 17097,
+      "scan": "scene0561_01",
+      "frames": [
+        87,
+        127,
+        107
+      ]
+    },
+    {
+      "index": 17356,
+      "scan": "scene0564_00",
+      "frames": [
+        2268,
+        2308,
+        2288
+      ]
+    },
+    {
+      "index": 17633,
+      "scan": "scene0593_00",
+      "frames": [
+        1713,
+        1753,
+        1733
+      ]
+    },
+    {
+      "index": 18367,
+      "scan": "scene0607_00",
+      "frames": [
+        747,
+        787,
+        767
+      ]
+    },
+    {
+      "index": 18505,
+      "scan": "scene0617_00",
+      "frames": [
+        635,
+        675,
+        655
+      ]
+    },
+    {
+      "index": 18667,
+      "scan": "scene0625_00",
+      "frames": [
+        1004,
+        1044,
+        1024
+      ]
+    },
+    {
+      "index": 18838,
+      "scan": "scene0634_00",
+      "frames": [
+        721,
+        761,
+        741
+      ]
+    },
+    {
+      "index": 18913,
+      "scan": "scene0636_00",
+      "frames": [
+        43,
+        83,
+        63
+      ]
+    },
+    {
+      "index": 18946,
+      "scan": "scene0637_00",
+      "frames": [
+        296,
+        336,
+        316
+      ]
+    },
+    {
+      "index": 19071,
+      "scan": "scene0655_01",
+      "frames": [
+        417,
+        457,
+        437
+      ]
+    },
+    {
+      "index": 19422,
+      "scan": "scene0666_01",
+      "frames": [
+        562,
+        602,
+        582
+      ]
+    },
+    {
+      "index": 20384,
+      "scan": "scene0667_01",
+      "frames": [
+        2454,
+        2494,
+        2474
+      ]
+    },
+    {
+      "index": 21437,
+      "scan": "scene0678_01",
+      "frames": [
+        1067,
+        1107,
+        1087
+      ]
+    },
+    {
+      "index": 22025,
+      "scan": "scene0698_00",
+      "frames": [
+        1735,
+        1775,
+        1755
+      ]
+    }
+  ]
+}

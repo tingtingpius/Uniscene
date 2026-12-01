@@ -1,0 +1,128 @@
+{
+  "protocol": {
+    "version": "scannet20-unified-v1",
+    "resolution": [
+      256,
+      256
+    ],
+    "observed_views": [
+      0,
+      1
+    ],
+    "target_views": [
+      2
+    ],
+    "source_frames": "center-gap, center+gap",
+    "target_frame": "center",
+    "frame_gap": 20,
+    "frame_stride": 10,
+    "dataset_epoch": 0,
+    "dataset_seed": 0,
+    "class_names": [
+      "wall",
+      "floor",
+      "cabinet",
+      "bed",
+      "chair",
+      "sofa",
+      "table",
+      "door",
+      "window",
+      "bookshelf",
+      "picture",
+      "counter",
+      "desk",
+      "curtain",
+      "refrigerator",
+      "shower curtain",
+      "toilet",
+      "sink",
+      "bathtub",
+      "otherfurniture"
+    ],
+    "ignore_gt_label": 0,
+    "predicted_void": "counts as an error on valid GT",
+    "semantic_aggregation": "global confusion matrix; mean over nonempty unions",
+    "depth_thresholds": [
+      1.03,
+      1.25
+    ],
+    "depth_units": "meters",
+    "depth_alignment": [
+      "none",
+      "per_view_paired_valid_median_ratio"
+    ],
+    "depth_gt_mask": "dataset valid AND finite GT AND GT>0; no depth cap",
+    "invalid_depth": "nonfinite or <=0; score as zero, fail both deltas",
+    "depth_aggregation": "pooled valid-GT pixels",
+    "rgb_range": [
+      0,
+      1
+    ],
+    "psnr_mse_floor": 1e-09,
+    "ssim": "11x11 gaussian sigma=1.5, valid convolution, C1=.01^2 C2=.03^2",
+    "lpips_backbones": [
+      "vgg",
+      "alex"
+    ],
+    "lpips_input_range": [
+      -1,
+      1
+    ],
+    "rgb_aggregation": "mean over target views",
+    "inference_steps": 20,
+    "generation_seed": 123,
+    "warp_depth_source": "predicted_observed",
+    "target_rgb_depth_labels": "scoring only, never conditions or token layouts",
+    "uni3r_registration": "first observed predicted camera + observed camera baseline scale; degenerate baseline uses native scale=1; no target fitting"
+  },
+  "protocol_sha256": "43877c78241dfb1ef602888c5697db8f1b36b43dc575d0e8439a142564b193e3",
+  "split": "test",
+  "split_sha256": "08f2d0d48546c67bcafc99b13b13840ecccd22d4e67f3d979c0330b7dfb1f5c1",
+  "label_table_sha256": "68674782476d967c35e8d0776933b70e10d21f1ea8019eba20221d38275139c0",
+  "selection": "fixed_middle_sample_per_physical_scene",
+  "physical_scenes": [
+    "scene0001",
+    "scene0256",
+    "scene0497",
+    "scene0706"
+  ],
+  "samples": [
+    {
+      "index": 107,
+      "scan": "scene0001_01",
+      "frames": [
+        177,
+        217,
+        197
+      ]
+    },
+    {
+      "index": 6704,
+      "scan": "scene0256_01",
+      "frames": [
+        754,
+        794,
+        774
+      ]
+    },
+    {
+      "index": 13377,
+      "scan": "scene0497_00",
+      "frames": [
+        1547,
+        1587,
+        1567
+      ]
+    },
+    {
+      "index": 24174,
+      "scan": "scene0706_00",
+      "frames": [
+        914,
+        954,
+        934
+      ]
+    }
+  ]
+}
