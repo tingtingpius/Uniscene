@@ -1,16 +1,19 @@
 const config = window.CONFIG;
 
-// Resource links remain native disabled buttons until a valid HTTPS URL is set.
+// Unreleased resources remain disabled.
 function resourceLink(key, label, className = 'resource') {
   const url = config[key];
-  const enabled = typeof url === 'string' && /^https:\/\/[^\s]+$/.test(url);
+  const internal = typeof url === 'string' && /^#[a-z][a-z0-9-]*$/i.test(url);
+  const enabled = internal || (typeof url === 'string' && /^https:\/\/[^\s]+$/.test(url));
   const element = document.createElement(enabled ? 'a' : 'button');
   element.className = className;
   element.textContent = label;
   if (enabled) {
     element.href = url;
-    element.target = '_blank';
-    element.rel = 'noopener noreferrer';
+    if (!internal) {
+      element.target = '_blank';
+      element.rel = 'noopener noreferrer';
+    }
   } else {
     element.type = 'button';
     element.disabled = true;
