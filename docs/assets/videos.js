@@ -34,14 +34,14 @@
     playing = false;
     videos.forEach(video => video.pause());
     playButton.textContent = 'Play all';
-    playButton.setAttribute('aria-label', 'Play all four videos');
+    playButton.setAttribute('aria-label', 'Play all three GT videos');
     if (wasPlaying) status.textContent = 'Paused.';
   }
 
   function loadSources() {
     videos.forEach(video => {
       if (!video.getAttribute('src')) {
-        video.src = `assets/videos/${scene.value}_${motion}_${video.dataset.mode}.mp4`;
+        video.src = `assets/gt-videos/${scene.value}_${motion}_${video.dataset.mode}.mp4`;
       } else if (video.error) video.load();
     });
   }
@@ -52,11 +52,11 @@
     loadSources();
     playing = true;
     playButton.textContent = 'Pause all';
-    playButton.setAttribute('aria-label', 'Pause all four videos');
+    playButton.setAttribute('aria-label', 'Pause all three GT videos');
     status.textContent = 'Loading videos…';
     try {
       await Promise.all(videos.map(video => video.play()));
-      if (current === selection && playing) status.textContent = 'Playing a shared camera path across all four views.';
+      if (current === selection && playing) status.textContent = 'Playing a shared camera path across all three GT views.';
     } catch (error) {
       if (current !== selection || error.name === 'AbortError') return;
       pauseAll();
@@ -69,7 +69,7 @@
     pauseAll();
     videos.forEach(video => {
       video.removeAttribute('src');
-      video.poster = `assets/videos/${scene.value}_${motion}_${video.dataset.mode}.jpg`;
+      video.poster = `assets/gt-videos/${scene.value}_${motion}_${video.dataset.mode}.jpg`;
       video.load();
     });
     updateTimeline(0);
